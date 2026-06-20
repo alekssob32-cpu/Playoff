@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMA ARES ARENA SEASON 2 — PLAYOFF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --bg:#FAF8FE;
+    --surface:#FFFFFF;
+    --surface-tint:#F4EFFD;
+    --line:#E6DEF7;
+    --violet-50:#F3EEFE;
+    --violet-100:#E6D9FB;
+    --violet-300:#C3A6F4;
+    --violet-400:#A87CF0;
+    --violet-500:#8B5CF6;
+    --violet-600:#7C3AED;
+    --violet-700:#6024C4;
+    --violet-900:#3B1768;
+    --ink:#221A35;
+    --ink-soft:#6A5E85;
+    --ink-faint:#A99BC4;
+    --up:#6024C4;
+    --down:#C3A6F4;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse 70% 45% at 12% 0%, rgba(124,58,237,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 55% 40% at 100% 18%, rgba(168,124,240,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 35% at 50% 100%, rgba(124,58,237,0.05) 0%, transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  a{ color:inherit; }
+  :focus-visible{ outline:2px solid var(--violet-500); outline-offset:3px; border-radius:4px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:72px 24px 44px;
+    text-align:center;
+    position:relative;
+  }
+  .hero-curve{
+    position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:min(900px,100%); height:340px;
+    pointer-events:none; z-index:0;
+  }
+  .hero-inner{ position:relative; z-index:1; }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; font-weight:600; letter-spacing:4px;
+    color:var(--violet-600); text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .eyebrow::before, .eyebrow::after{ content:'—'; margin:0 10px; color:var(--violet-300); }
+
+  .hero-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(48px,9vw,92px);
+    letter-spacing:1px;
+    line-height:0.98;
+    background:linear-gradient(135deg,var(--violet-700) 0%, var(--violet-500) 50%, var(--violet-700) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+
+  .stage-tag{
+    display:inline-flex; align-items:center; gap:8px;
+    margin-top:18px;
+    background:var(--violet-900);
+    color:var(--white);
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:13px; letter-spacing:3px;
+    padding:7px 20px;
+    border-radius:100px;
+    text-transform:uppercase;
+  }
+  .stage-tag span{ color:var(--violet-300); }
+
+  .hero-tagline{
+    margin:20px auto 0;
+    max-width:520px;
+    font-size:15px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+
+  .hero-stats{
+    margin-top:36px;
+    display:flex; justify-content:center; flex-wrap:wrap; gap:14px;
+  }
+  .hero-stat{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:12px 20px;
+    min-width:118px;
+  }
+  .hero-stat-val{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:22px; color:var(--violet-700);
+  }
+  .hero-stat-label{
+    margin-top:2px;
+    font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+
+  .quicknav{
+    margin-top:32px;
+    display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+  }
+  .quicknav a{
+    text-decoration:none;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px; font-weight:500; letter-spacing:0.5px;
+    color:var(--violet-700);
+    background:var(--violet-50);
+    border:1px solid var(--violet-100);
+    border-radius:100px;
+    padding:7px 14px;
+    transition:background .2s,color .2s, transform .2s;
+  }
+  .quicknav a:hover{ background:var(--violet-600); color:var(--white); transform:translateY(-1px); }
+
+  /* ---------- SECTION LABEL ---------- */
+  .section{ padding:48px 0; }
+  .section-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:26px;
+  }
+  .section-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px; font-weight:600; letter-spacing:2px;
+    color:var(--violet-400); text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .section-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:clamp(22px,3.6vw,30px);
+    color:var(--violet-900);
+    letter-spacing:0.2px;
+  }
+  .section-sub{
+    margin-top:6px;
+    font-size:13.5px; color:var(--ink-soft);
+  }
+
+  /* ---------- TRACK CARD ---------- */
+  .track-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:28px 28px 30px;
+    position:relative; overflow:hidden;
+  }
+  .track-card::before{
+    content:''; position:absolute; top:0; left:0; width:100%; height:3px;
+    background:linear-gradient(90deg,var(--violet-400),var(--violet-700));
+  }
+  .track-kicker{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:10px; margin-bottom:18px;
+  }
+  .track-type{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px; font-weight:600; letter-spacing:1.5px;
+    color:var(--violet-500); text-transform:uppercase;
+  }
+  .track-date{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px; font-weight:500; color:var(--ink-faint);
+  }
+  .track-name{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:26px;
+    color:var(--violet-900); margin-bottom:6px;
+  }
+  .track-name .dot{ width:8px; height:8px; border-radius:50%; background:var(--violet-500); }
+  .track-loc{ font-size:14px; color:var(--ink-soft); margin-bottom:22px; }
+
+  .meta-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+    gap:14px;
+  }
+  .meta-item{
+    background:var(--violet-50);
+    border:1px solid var(--violet-100);
+    border-radius:10px;
+    padding:12px 14px;
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .meta-label{
+    font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--ink-faint); font-weight:600;
+  }
+  .meta-val{ font-size:14px; color:var(--ink); font-weight:600; }
+  .meta-val.accent{ color:var(--violet-700); }
+
+  /* ---------- FORMAT / POINTS ---------- */
+  .format-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:28px 28px 30px;
+  }
+  .format-steps{
+    display:flex; flex-direction:column; gap:10px;
+    margin-bottom:26px;
+  }
+  .format-step{ display:flex; align-items:flex-start; gap:12px; }
+  .format-step-num{
+    flex-shrink:0; width:22px; height:22px; border-radius:50%;
+    background:var(--violet-100); color:var(--violet-700);
+    font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:1px;
+  }
+  .format-step-text{ font-size:14px; color:var(--ink-soft); line-height:1.6; }
+  .format-step-text b{ color:var(--violet-700); font-weight:600; }
+
+  .points-grid{
+    display:grid; grid-template-columns:repeat(6,1fr); gap:0;
+    padding-top:20px; border-top:1px dashed var(--line);
+  }
+  @media (max-width:680px){ .points-grid{ grid-template-columns:repeat(4,1fr); } }
+  @media (max-width:420px){ .points-grid{ grid-template-columns:repeat(3,1fr); } }
+
+  .point-item{
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    padding:12px 6px; border-radius:10px;
+    transition:background .2s;
+  }
+  .point-item:hover{ background:var(--violet-50); }
+  .point-pos{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px; font-weight:600; letter-spacing:1px; color:var(--ink-faint);
+    text-transform:uppercase;
+  }
+  .point-val{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:24px; line-height:1;
+    color:var(--violet-700);
+  }
+  .point-item.p1 .point-val{ color:var(--violet-900); font-size:27px; }
+  .point-item.p2 .point-val{ color:var(--violet-700); font-size:26px; }
+  .point-item.p-low .point-val{ color:var(--violet-400); font-size:18px; }
+  .point-item.p-zero .point-val{ color:var(--ink-faint); font-size:15px; }
+  .point-label{ font-size:9px; color:var(--ink-faint); letter-spacing:1px; }
+
+  /* signature: promotion split bar */
+  .promo{ margin-top:22px; }
+  .promo-bar{
+    display:flex; width:100%; height:14px; border-radius:100px; overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .promo-up{ width:50%; background:linear-gradient(90deg,var(--violet-600),var(--violet-700)); }
+  .promo-down{ width:50%; background:var(--violet-100); }
+  .promo-labels{
+    display:flex; justify-content:space-between;
+    margin-top:10px; gap:12px; flex-wrap:wrap;
+  }
+  .promo-label{ display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink-soft); }
+  .promo-label b{ color:var(--ink); font-family:'Space Grotesk',sans-serif; font-weight:700; }
+  .promo-chip{
+    width:9px; height:9px; border-radius:3px; flex-shrink:0;
+  }
+  .promo-chip.up{ background:var(--violet-700); }
+  .promo-chip.down{ background:var(--violet-200,var(--violet-300)); }
+  .promo-note{
+    margin-top:14px; font-size:12.5px; color:var(--ink-faint); line-height:1.6;
+  }
+  .promo-note b{ color:var(--violet-700); }
+
+  /* ---------- GROUPS ---------- */
+  .group-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:20px;
+  }
+  @media (max-width:760px){ .group-grid{ grid-template-columns:1fr; } }
+
+  .group-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    transition:border-color .25s, box-shadow .25s, transform .25s;
+    scroll-margin-top:24px;
+  }
+  .group-card:hover{
+    border-color:var(--violet-300);
+    box-shadow:0 18px 36px -18px rgba(124,58,237,0.25);
+    transform:translateY(-2px);
+  }
+  .group-head{
+    display:flex; align-items:center; gap:12px;
+    padding:18px 20px;
+    background:linear-gradient(135deg,var(--violet-700),var(--violet-600));
+  }
+  .group-letter{
+    width:34px; height:34px; border-radius:9px;
+    background:rgba(255,255,255,0.18);
+    color:var(--white);
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .group-head-text{ flex:1; }
+  .group-name{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px;
+    color:var(--white); letter-spacing:0.3px;
+  }
+  .group-count{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px;
+    color:rgba(255,255,255,0.75); letter-spacing:1px; text-transform:uppercase;
+  }
+
+  .roster{ width:100%; border-collapse:collapse; }
+  .roster thead th{
+    font-family:'JetBrains Mono',monospace;
+    font-size:9.5px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--ink-faint);
+    text-align:left;
+    padding:12px 20px 8px;
+    border-bottom:1px solid var(--line);
+  }
+  .roster thead th.col-id{ text-align:left; }
+  .roster tbody td{
+    padding:11px 20px;
+    border-bottom:1px solid var(--line);
+    font-size:13.5px;
+    vertical-align:middle;
+  }
+  .roster tbody tr:last-child td{ border-bottom:none; }
+  .roster tbody tr:hover{ background:var(--violet-50); }
+  .p-name{ font-weight:600; color:var(--ink); }
+  .p-id{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--ink-soft);
+    letter-spacing:0.3px; white-space:nowrap;
+  }
+  .p-club{
+    display:inline-flex; align-items:center;
+    font-size:11px; font-weight:600; letter-spacing:0.2px;
+    padding:4px 10px; border-radius:100px;
+    white-space:nowrap;
+  }
+  .p-club.host{ background:var(--violet-100); color:var(--violet-700); }
+  .p-club.guest{ background:var(--surface-tint); color:var(--ink-soft); border:1px solid var(--line); }
+
+  .group-foot{
+    padding:10px 20px 16px;
+    font-size:11px; color:var(--ink-faint);
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer{ text-align:center; padding:52px 24px 64px; }
+  .footer-divider{
+    width:220px; height:1px; margin:0 auto 22px;
+    background:linear-gradient(90deg,transparent,var(--violet-300),transparent);
+  }
+  .footer-title{
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px;
+    letter-spacing:2px; color:var(--violet-900); text-transform:uppercase;
+  }
+  .footer-credits{
+    margin-top:18px; display:flex; justify-content:center; gap:36px; flex-wrap:wrap;
+  }
+  .footer-credits div{ font-size:12px; letter-spacing:0.5px; color:var(--ink-soft); }
+  .footer-credits b{ color:var(--violet-700); font-weight:600; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .group-card{ transition:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <svg class="hero-curve" viewBox="0 0 900 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0 260 C 180 60, 360 320, 540 140 S 820 40, 900 120" stroke="#C3A6F4" stroke-width="2" opacity="0.35"/>
+      <path d="M0 200 C 200 360, 380 20, 560 220 S 800 300, 900 160" stroke="#8B5CF6" stroke-width="1.5" opacity="0.2"/>
+    </svg>
+    <div class="hero-inner">
+      <div class="eyebrow">Uma Ares Arena · Season 02</div>
+      <h1 class="hero-title">PLAYOFF</h1>
+      <div class="stage-tag">Group Stage <span>·</span> Babak 2</div>
+      <p class="hero-tagline">24 peserta, 4 grup, tiga kali balapan — separuh tiap grup melaju ke Upper Bracket, separuh lagi mengambil jalur Lower Bracket.</p>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-val">24</div><div class="hero-stat-label">Peserta</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">4</div><div class="hero-stat-label">Grup</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">3×</div><div class="hero-stat-label">Race / Grup</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">12 / 12</div><div class="hero-stat-label">Upper / Lower</div></div>
+      </div>
+
+      <nav class="quicknav">
+        <a href="#track">Info Track</a>
+        <a href="#format">Sistem Poin</a>
+        <a href="#grup-a">Grup A</a>
+        <a href="#grup-b">Grup B</a>
+        <a href="#grup-c">Grup C</a>
+        <a href="#grup-d">Grup D</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- TRACK INFO -->
+  <section class="section" id="track">
+    <div class="section-head">
+      <span class="section-tag">Track</span>
+      <div>
+        <div class="section-title">Informasi Track Playoff</div>
+        <div class="section-sub">Kondisi balapan yang berlaku untuk seluruh grup di babak ini</div>
+      </div>
+    </div>
+    <div class="track-card">
+      <div class="track-kicker">
+        <span class="track-type">Group Stage · Sistem Poin (3× Race)</span>
+        <span class="track-date">Senin, 22 Jun 2026 · 19.30 WIB</span>
+      </div>
+      <div class="track-name"><span class="dot"></span>Tokyo</div>
+      <div class="track-loc">1600M · Turf</div>
+      <div class="meta-grid">
+        <div class="meta-item"><span class="meta-label">Musim</span><span class="meta-val">Spring</span></div>
+        <div class="meta-item"><span class="meta-label">Arah</span><span class="meta-val">Left</span></div>
+        <div class="meta-item"><span class="meta-label">Tipe Jarak</span><span class="meta-val">Standard</span></div>
+        <div class="meta-item"><span class="meta-label">Kondisi</span><span class="meta-val">Firm, Sunny</span></div>
+        <div class="meta-item"><span class="meta-label">Mood</span><span class="meta-val accent">Great</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMAT & POINTS -->
+  <section class="section" id="format">
+    <div class="section-head">
+      <span class="section-tag">Format</span>
+      <div>
+        <div class="section-title">Sistem Poin & Cara Lolos</div>
+        <div class="section-sub">Cara sederhana membaca babak Playoff</div>
+      </div>
+    </div>
+    <div class="format-card">
+      <div class="format-steps">
+        <div class="format-step">
+          <div class="format-step-num">1</div>
+          <div class="format-step-text">Tiap grup berisi <b>6 peserta</b>, masing-masing membawa <b>2 Uma</b>.</div>
+        </div>
+        <div class="format-step">
+          <div class="format-step-num">2</div>
+          <div class="format-step-text">Setiap grup berlari <b>3× race</b> di track yang sama.</div>
+        </div>
+        <div class="format-step">
+          <div class="format-step-num">3</div>
+          <div class="format-step-text">Poin peserta = <b>total poin dari kedua Uma miliknya</b>, dijumlahkan dari seluruh race.</div>
+        </div>
+        <div class="format-step">
+          <div class="format-step-num">4</div>
+          <div class="format-step-text"><b>3 peserta poin tertinggi</b> di tiap grup naik ke Upper Bracket, <b>3 peserta poin terendah</b> turun ke Lower Bracket — tidak ada yang tereliminasi di babak ini.</div>
+        </div>
+      </div>
+
+      <div class="points-grid">
+        <div class="point-item p1"><div class="point-pos">1st</div><div class="point-val">20</div><div class="point-label">pts</div></div>
+        <div class="point-item p2"><div class="point-pos">2nd</div><div class="point-val">18</div><div class="point-label">pts</div></div>
+        <div class="point-item p2"><div class="point-pos">3rd</div><div class="point-val">16</div><div class="point-label">pts</div></div>
+        <div class="point-item p2"><div class="point-pos">4th</div><div class="point-val">14</div><div class="point-label">pts</div></div>
+        <div class="point-item p2"><div class="point-pos">5th</div><div class="point-val">12</div><div class="point-label">pts</div></div>
+        <div class="point-item p-low"><div class="point-pos">6th</div><div class="point-val">10</div><div class="point-label">pts</div></div>
+        <div class="point-item p-low"><div class="point-pos">7th</div><div class="point-val">6</div><div class="point-label">pts</div></div>
+        <div class="point-item p-low"><div class="point-pos">8th</div><div class="point-val">4</div><div class="point-label">pts</div></div>
+        <div class="point-item p-low"><div class="point-pos">9th</div><div class="point-val">2</div><div class="point-label">pts</div></div>
+        <div class="point-item p-zero"><div class="point-pos">10th–12th</div><div class="point-val">0</div><div class="point-label">pts</div></div>
+      </div>
+
+      <div class="promo">
+        <div class="promo-bar"><div class="promo-up"></div><div class="promo-down"></div></div>
+        <div class="promo-labels">
+          <div class="promo-label"><span class="promo-chip up"></span>Top 3 per grup → <b>Upper Bracket</b> (12 peserta)</div>
+          <div class="promo-label"><span class="promo-chip down"></span>Bottom 3 per grup → <b>Lower Bracket</b> (12 peserta)</div>
+        </div>
+        <div class="promo-note">Catatan: poin dihitung sesuai jumlah Uma yang benar-benar turun balapan — bila satu race hanya diisi 9 Uma, poin dihitung sampai posisi ke-9.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROUPS -->
+  <section class="section" id="grup-a">
+    <div class="section-head">
+      <span class="section-tag">Roster</span>
+      <div>
+        <div class="section-title">Daftar Peserta per Grup</div>
+        <div class="section-sub">4 grup × 6 peserta — total 24 peserta Playoff</div>
+      </div>
+    </div>
+
+    <div class="group-grid">
+
+      <!-- GROUP A -->
+      <div class="group-card">
+        <div class="group-head">
+          <div class="group-letter">A</div>
+          <div class="group-head-text">
+            <div class="group-name">Grup A</div>
+            <div class="group-count">6 Peserta</div>
+          </div>
+        </div>
+        <table class="roster">
+          <thead><tr><th>Nick Name</th><th class="col-id">ID</th><th>Club</th></tr></thead>
+          <tbody>
+            <tr><td class="p-name">LoL · SuperSeph</td><td class="p-id">1778 0757 2995</td><td><span class="p-club host">Uma Ares</span></td></tr>
+            <tr><td class="p-name">Furr.</td><td class="p-id">9734 0907 9792</td><td><span class="p-club guest">Everlast</span></td></tr>
+            <tr><td class="p-name">FL1NX</td><td class="p-id">5938 1827 0832</td><td><span class="p-club host">Uma Ares</span></td></tr>
+            <tr><td class="p-name">1FFacipiii.</td><td class="p-id">4602 2089 6948</td><td><span class="p-club guest">Eclairs</span></td></tr>
+            <tr><td class="p-name">「UA」 Linik ★</td><td class="p-id">4040 5473 7290</td><td><span class="p-club host">Uma Ares</span></td></tr>
+            <tr><td class="p-name">Oxalis</td><td class="p-id">4475 5385 4465</td><td><span class="p-club guest">Uma Camp</span></td></tr>
+          </tbody>
+        </table>
+        <div class="group-foot">Senin, 22 Jun 2026 · 19.30 WIB · Tokyo 1600M</div>
+      </div>
+
+      <!-- GROUP B -->
+      <div class="group-card" id="grup-b">
+        <div class="group-head">
+          <div class="group-letter">B</div>
+          <div class="group-head-text">
+            <div class="group-name">Grup B</div>
+            <div class="group-count">6 Peserta</div>
+          </div>
+        </div>
+        <table class="roster">
+          <thead><tr><th>Nick Name</th><th class="col-id">ID</th><th>Club</th></tr></thead>
+          <tbody>
+            <tr><td class="p-name">[GUTS] Antares</td><td class="p-id">8731 1060 7743</td><td><span class="p-club guest">Uma Guts</span></td></tr>
+            <tr><td class="p-name">OFT-FR</td><td class="p-id">5939 4127 2227</td><td><span class="p-club guest">OFT Casual</span></td></tr>
+            <tr><td class="p-name">Nankanae</td><td class="p-id">5290 7791 0656</td><td><span class="p-club guest">Spica</span></td></tr>
+            <tr><td class="p-name">「UA」 Silverwo*</td><td class="p-id">8148 3984 8866</td><td><span class="p-club host">Uma Ares</span></td></tr>
+            <tr><td class="p-name">Mumei</td><td class="p-id">9496 3533 3718</td><td><span class="p-club guest">Uma Sekai</span></td></tr>
+            <tr><td class="p-name">Regxia</td><td class="p-id">9264 2897 5391</td><td><span class="p-club guest">Uma Guts</span></td></tr>
+          </tbody>
+        </table>
+        <div class="group-foot">Senin, 22 Jun 2026 · 19.30 WIB · Tokyo 1600M</div>
+      </div>
+
+      <!-- GROUP C -->
+      <div class="group-card" id="grup-c">
+        <div class="group-head">
+          <div class="group-letter">C</div>
+          <div class="group-head-text">
+            <div class="group-name">Grup C</div>
+            <div class="group-count">6 Peserta</div>
+          </div>
+        </div>
+        <table class="roster">
+          <thead><tr><th>Nick Name</th><th class="col-id">ID</th><th>Club</th></tr></thead>
+          <tbody>
+            <tr><td class="p-name">「UA」 Hikari ©</td><td class="p-id">2559 5649 8177</td><td><span class="p-club host">Uma Ares</span></td></tr>
+            <tr><td class="p-name">[GUTS] YukiO</td><td class="p-id">1534 0802 5035</td><td><span class="p-club guest">Uma Guts</span></td></tr>
+            <tr><td class="p-name">LoL · Maestro</td><td class="p-id">9124 8740 0667</td><td><span class="p-club host">Uma Ares</span></td></tr>
+            <tr><td class="p-name">Hery</td><td class="p-id">7584 3438 4419</td><td><span class="p-club guest">Everlast</span></td></tr>
+            <tr><td class="p-name">AURA Kurouma</td><td class="p-id">4917 0193 4301</td><td><span class="p-club guest">Uma Sus</span></td></tr>
+            <tr><td class="p-name">「UA」 Vel</td><td class="p-id">1366 8371 9601</td><td><span class="p-club host">Uma Ares</span></td></tr>
+          </tbody>
+        </table>
+        <div class="group-foot">Senin, 22 Jun 2026 · 19.30 WIB · Tokyo 1600M</div>
+      </div>
+
+      <!-- GROUP D -->
+      <div class="group-card" id="grup-d">
+        <div class="group-head">
+          <div class="group-letter">D</div>
+          <div class="group-head-text">
+            <div class="group-name">Grup D</div>
+            <div class="group-count">6 Peserta</div>
+          </div>
+        </div>
+        <table class="roster">
+          <thead><tr><th>Nick Name</th><th class="col-id">ID</th><th>Club</th></tr></thead>
+          <tbody>
+            <tr><td class="p-name">LoL · Monos</td><td class="p-id">1679 3980 5182</td><td><span class="p-club host">Uma Ares (UA)</span></td></tr>
+            <tr><td class="p-name">「UA」 SlayerZ</td><td class="p-id">8231 0589 7035</td><td><span class="p-club host">Uma Ares</span></td></tr>
+            <tr><td class="p-name">「UA」 MiruNeko ©</td><td class="p-id">3104 2824 4692</td><td><span class="p-club host">Uma Ares</span></td></tr>
+            <tr><td class="p-name">[AMR] Marlin</td><td class="p-id">4751 1373 0326</td><td><span class="p-club guest">Uma Camp</span></td></tr>
+            <tr><td class="p-name">Hanser</td><td class="p-id">9206 7830 1761</td><td><span class="p-club guest">Everlast</span></td></tr>
+            <tr><td class="p-name">Ev No Mercy</td><td class="p-id">8513 0505 4859</td><td><span class="p-club guest">Uma Kyun</span></td></tr>
+          </tbody>
+        </table>
+        <div class="group-foot">Senin, 22 Jun 2026 · 19.30 WIB · Tokyo 1600M</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-divider"></div>
+    <div class="footer-title">UMA ARES ARENA SEASON 2 — PLAYOFF</div>
+    <div class="footer-credits">
+      <div>Disponsori oleh <b>Fajar</b></div>
+      <div>Tim Pengurus — <b>Zen</b> · <b>Yandi</b> · <b>A Seph</b></div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
